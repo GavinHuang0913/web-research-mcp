@@ -1,0 +1,43 @@
+server:
+  host: "0.0.0.0"
+  port: 8099
+  token_env: "WEB_RESEARCH_API_TOKEN"
+
+search:
+  searxng_url: "http://127.0.0.1:8081"
+  language: "zh-TW"
+  safe_search: 1
+  max_results: 12
+  timeout_seconds: 20
+
+fetch:
+  timeout_seconds: 25
+  max_bytes: 15728640
+  max_text_chars: 60000
+  max_redirects: 5
+  user_agent: "InternalWebResearch/2.0"
+
+browser:
+  enabled: true
+  timeout_seconds: 35
+  max_text_chars: 60000
+  block_resources: true
+
+pdf:
+  max_bytes: 52428800
+  max_pages: 120
+  max_chars_per_page: 12000
+
+cache:
+  database: "/opt/web-research-mcp/data/cache.db"
+  search_ttl: 1800
+  news_ttl: 900
+  page_ttl: 21600
+  pdf_ttl: 86400
+
+audit:
+  database: "/opt/web-research-mcp/data/audit.db"
+
+security:
+  allow_private_targets: false
+  blocked_domains: []

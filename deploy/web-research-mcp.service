@@ -1,0 +1,26 @@
+[Unit]
+Description=Web Research MCP
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sysadmin
+Group=sysadmin
+WorkingDirectory=/opt/web-research-mcp
+EnvironmentFile=/etc/web-research-mcp.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/web-research-mcp/.venv/bin/uvicorn app.server:app --host 0.0.0.0 --port 8099 --workers 1
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/web-research-mcp/data
+ReadOnlyPaths=/opt/web-research-mcp/config
+MemoryMax=1500M
+CPUQuota=250%
+
+[Install]
+WantedBy=multi-user.target
